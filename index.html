@@ -3,187 +3,820 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alleppey Motor Show 2027</title>
+<meta name="theme-color" content="#090909">
+
+<title>Alleppey Motor Show 2027 | Official Website</title>
+<meta name="description" content="Discover Alleppey Motor Show 2027, automotive attractions, drawing competition, event updates and registration.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --gold: #e7b547;
+  --red: #d52b25;
+  --black: #080808;
+  --panel: #151515;
+  --muted: #aaa;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
+  background: var(--black);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
 }
 
-header {
-    padding: 22px;
-    text-align: center;
-    background: #111;
-    border-bottom: 1px solid #b68a25;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-header h2 {
-    color: #e7b83f;
-    letter-spacing: 3px;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+nav {
+  height: 76px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8,8,8,.96);
+  border-bottom: 1px solid #292929;
+  display: flex;
+  align-items: center;
+}
+
+.nav-inner {
+  width: min(1200px, 92%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-cta {
+  background: var(--gold);
+  color: black !important;
+  padding: 11px 17px;
+  border-radius: 3px;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
 }
 
 .hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 35px 20px;
-    background: radial-gradient(circle, #45230c, #080808 75%);
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.65), rgba(0,0,0,.25)),
+    linear-gradient(0deg, #080808, transparent 35%),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
 
-.hero p {
-    letter-spacing: 4px;
-    color: #ddd;
-    margin-bottom: 25px;
+.hero-content {
+  width: min(1150px, 90%);
+  margin: auto;
+  padding: 90px 0;
+  animation: appear 1.2s ease;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 9vw, 85px);
-    color: #f6c64e;
-    text-shadow: 0 0 25px #b77a15;
-    margin-bottom: 15px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(65px, 11vw, 125px);
+  line-height: .87;
+  font-weight: 900;
+  text-transform: uppercase;
+  max-width: 850px;
 }
 
-.hero h3 {
-    font-size: 25px;
-    margin-bottom: 15px;
+.hero h1 span {
+  color: var(--gold);
 }
 
-.hero .date {
-    color: #f6c64e;
-    font-size: 24px;
-    margin: 20px;
+.hero-description {
+  color: #ddd;
+  max-width: 560px;
+  line-height: 1.8;
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.hero-date {
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
 }
 
 .btn {
-    display: inline-block;
-    background: #d9a72e;
-    color: black;
-    padding: 15px 30px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-    margin-top: 20px;
+  display: inline-block;
+  padding: 15px 24px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  transition: .3s;
 }
 
-section {
-    padding: 65px 20px;
-    text-align: center;
+.btn-gold {
+  background: var(--gold);
+  color: #080808;
 }
 
-section h2 {
-    color: #edbd48;
-    font-size: 30px;
-    margin-bottom: 25px;
+.btn-outline {
+  border: 1px solid #aaa;
+  color: white;
 }
 
-section p {
-    color: #ccc;
-    line-height: 1.8;
-    max-width: 750px;
-    margin: auto;
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #0008;
 }
 
-.details {
-    background: #151515;
+.section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 6vw, 58px);
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 14px auto 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 370px;
+  background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85') center/cover;
+  border-radius: 5px;
+  border: 1px solid #393027;
+}
+
+.about-text h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.about-text p {
+  color: #bbb;
+  line-height: 2;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.dark-section {
+  background: #111;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .card {
-    max-width: 650px;
-    margin: 15px auto;
-    padding: 25px;
-    background: #222;
-    border: 1px solid #8b6822;
-    border-radius: 10px;
+  background: #191919;
+  border: 1px solid #303030;
+  border-radius: 5px;
+  padding: 30px 25px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.card .number {
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  margin: 12px 0;
+  text-transform: uppercase;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.poster-wrap {
+  max-width: 680px;
+  margin: auto;
+  padding: 12px;
+  background: #171717;
+  border: 1px solid #59451e;
+  border-radius: 7px;
+}
+
+.poster-wrap img {
+  width: 100%;
+  border-radius: 3px;
+}
+
+.competition {
+  background:
+    linear-gradient(90deg, #080808f2, #080808d9),
+    url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+.competition-box {
+  border: 1px solid #71551e;
+  background: #101010eF;
+  padding: 45px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.competition-box h3 {
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(35px, 6vw, 55px);
+}
+
+.competition-box p {
+  color: #ccc;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 18px auto;
+  font-size: 13px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  min-width: 85px;
+  padding: 17px 12px;
+  background: #222;
+  border: 1px solid #57431d;
+  border-radius: 4px;
+}
+
+.time-box strong {
+  display: block;
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+}
+
+.time-box span {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.schedule {
+  max-width: 750px;
+  margin: auto;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 25px;
+  padding: 25px;
+  border-left: 2px solid var(--gold);
+  background: #171717;
+  margin-bottom: 14px;
+}
+
+.schedule-item strong {
+  color: var(--gold);
+  min-width: 90px;
+  font-size: 12px;
+}
+
+.schedule-item p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #333;
+  transition: .3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.025);
+  border-color: var(--gold);
+}
+
+.cta {
+  background: linear-gradient(120deg, #9c271d, #4b120e);
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.cta h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 7vw, 65px);
+}
+
+.cta p {
+  margin-top: 14px;
+  color: #f0dada;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cta .btn {
+  margin-top: 25px;
+  background: white;
+  color: #111;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  background: #171717;
+  border: 1px solid #333;
+  padding: 28px;
+  text-align: center;
+}
+
+.contact-card h3 {
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 footer {
-    background: #111;
-    padding: 25px;
-    text-align: center;
-    color: #aaa;
+  background: #050505;
+  border-top: 1px solid #292929;
+  padding: 40px 0 20px;
+  text-align: center;
 }
 
+footer h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+footer p {
+  color: #777;
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 10px;
+}
+
+footer .copyright {
+  border-top: 1px solid #222;
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 850px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: #101010;
+    flex-direction: column;
+    padding: 25px;
+    gap: 22px;
+    border-bottom: 1px solid #444;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 550px) {
+  .hero { min-height: 600px; }
+  .cards { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid img { height: 240px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .competition-box { padding: 25px 15px; }
+  .schedule-item { padding: 18px 12px; gap: 12px; }
+  .schedule-item strong { min-width: 65px; }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<h2>ALLEPPEY MOTOR SHOW 2027</h2>
-</header>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home">ALLEPPEY <span>MOTOR SHOW</span></a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 
-<div class="hero">
-<p>CAPE COLLEGE OF ENGINEERING, ALAPPUZHA</p>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#attractions" onclick="closeMenu()">Attractions</a>
+      <a href="#competition" onclick="closeMenu()">Drawing</a>
+      <a href="#schedule" onclick="closeMenu()">Schedule</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#contact" class="nav-cta" onclick="closeMenu()">Contact</a>
+    </div>
+  </div>
+</nav>
 
-<h1>ALLEPPEY<br>MOTOR SHOW</h1>
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE AUTOMOTIVE CELEBRATION</div>
+    <h1>ALLEPPEY<br><span>MOTOR SHOW</span></h1>
+    <p class="hero-description">
+      A celebration of automobiles, creativity and passion.
+      Get ready to experience the excitement of Alleppey Motor Show 2027.
+    </p>
+    <div class="hero-date">13 & 14 MARCH 2027</div>
 
-<h3>DRAWING COMPETITION</h3>
-    <img src="motor-show-poster.jpg"
-     alt="Alleppey Motor Show 2027 Poster"
-     style="width:100%; max-width:500px;
-     height:auto; border-radius:12px;
-     margin:25px auto;">
-
-<div class="date">30 DECEMBER 2026</div>
-
-<p>Unleash your creativity. Draw your imagination.</p>
-
-<a href="#competition" class="btn">EXPLORE COMPETITION</a>
-</div>
-
-<section id="competition">
-<h2>Drawing Competition</h2>
-<p>
-Get ready to showcase your artistic talent!
-Join us for a drawing competition inspired
-by the world of automobiles and the
-Alleppey Motor Show 2027.
-</p>
+    <div class="buttons">
+      <a href="#about" class="btn btn-gold">Explore the event</a>
+      <a href="#competition" class="btn btn-outline">Drawing competition</a>
+    </div>
+  </div>
 </section>
 
-<section class="details">
-<h2>Competition Details</h2>
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-heading">
+      <small>GET TO KNOW US</small>
+      <h2>ABOUT THE SHOW</h2>
+      <p>Bringing automobile enthusiasts and creative minds together.</p>
+    </div>
 
-<div class="card">
-<h3>Date</h3>
-<p>30 December 2026</p>
-</div>
-
-<div class="card">
-<h3>Venue</h3>
-<p>To be announced</p>
-</div>
-
-<div class="card">
-<h3>Registration</h3>
-<p>Registration details coming soon.</p>
-</div>
+    <div class="about-grid">
+      <div class="about-image"></div>
+      <div class="about-text">
+        <h3>MORE THAN JUST A MOTOR SHOW</h3>
+        <p>
+          Alleppey Motor Show 2027 is an automotive celebration
+          bringing together a passion for vehicles, creativity
+          and exciting experiences.
+        </p>
+        <p>
+          From automotive attractions to creative activities,
+          the event aims to create memorable experiences
+          for visitors and participants.
+        </p>
+        <p>
+          Explore the website for event updates, activities
+          and announcements.
+        </p>
+        <a href="#attractions" class="btn btn-gold">Discover more</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Coming Soon!</h2>
-<p>
-More details, rules, registration and exciting
-announcements will be available here.
-</p>
+<!-- ATTRACTIONS -->
+<section class="section dark-section" id="attractions">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHAT TO EXPECT</small>
+      <h2>EVENT HIGHLIGHTS</h2>
+      <p>Discover the different experiences planned for the show.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="number">01</div>
+        <h3>Automobile Showcase</h3>
+        <p>Discover the world of automobiles and explore the vehicles featured at the event.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">02</div>
+        <h3>Drawing Competition</h3>
+        <p>A creative platform for young artists to express their imagination through art.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">03</div>
+        <h3>Event Experiences</h3>
+        <p>Stay tuned for announcements about activities and special attractions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICIAL POSTER -->
+<section class="section" id="poster">
+  <div class="container">
+    <div class="section-heading">
+      <small>OFFICIAL EVENT POSTER</small>
+      <h2>THE BIG ANNOUNCEMENT</h2>
+      <p>Take a look at the official Alleppey Motor Show poster.</p>
+    </div>
+
+    <div class="poster-wrap">
+      <img src="motor-show-poster.jpg"
+           alt="Official Alleppey Motor Show 2027 poster"
+           onerror="this.style.display='none'; document.getElementById('posterFallback').style.display='block';">
+
+      <p id="posterFallback" style="display:none;text-align:center;padding:30px;color:#e7b547;">
+        Official poster will appear here once the image filename is connected.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DRAWING COMPETITION -->
+<section class="section competition" id="competition">
+  <div class="container">
+    <div class="section-heading">
+      <small>CREATIVITY MEETS AUTOMOBILES</small>
+      <h2>DRAWING COMPETITION</h2>
+    </div>
+
+    <div class="competition-box">
+      <h3>LET YOUR IMAGINATION DRIVE!</h3>
+      <p>
+        As part of Alleppey Motor Show 2027, we are organising
+        a drawing competition. Bring your creativity, showcase
+        your artistic talent and celebrate the world of automobiles.
+      </p>
+
+      <div class="countdown" id="drawingCountdown">
+        <div class="time-box"><strong id="days">--</strong><span>DAYS</span></div>
+        <div class="time-box"><strong id="hours">--</strong><span>HOURS</span></div>
+        <div class="time-box"><strong id="minutes">--</strong><span>MINUTES</span></div>
+        <div class="time-box"><strong id="seconds">--</strong><span>SECONDS</span></div>
+      </div>
+
+      <p style="color:#e7b547;font-weight:800;letter-spacing:2px;">
+        30 DECEMBER 2026
+      </p>
+
+      <div class="buttons" style="justify-content:center;">
+        <a href="#contact" class="btn btn-gold">Registration information</a>
+        <a href="#schedule" class="btn btn-outline">Competition updates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="section dark-section" id="schedule">
+  <div class="container">
+    <div class="section-heading">
+      <small>PLAN YOUR VISIT</small>
+      <h2>EVENT SCHEDULE</h2>
+      <p>Programme timings and detailed activities will be announced soon.</p>
+    </div>
+
+    <div class="schedule">
+      <div class="schedule-item">
+        <strong>30 DEC</strong>
+        <p><b>Drawing Competition</b><br>Competition timings and venue to be announced.</p>
+      </div>
+
+      <div class="schedule-item">
+        <strong>13 MAR</strong>
+        <p><b>Motor Show – Day 1</b><br>Programme details coming soon.</p>
+      </div>
+
+      <div class="schedule-item">
+        <strong>14 MAR</strong>
+        <p><b>Motor Show – Day 2</b><br>Programme details coming soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <small>THE AUTOMOTIVE WORLD</small>
+      <h2>GALLERY</h2>
+      <p>A glimpse into the world of automobiles and creativity.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Sports car">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Porsche car">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="Automobile">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80" alt="Car exhibition">
+      <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=80" alt="Classic car">
+      <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=800&q=80" alt="Automotive photography">
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+  <div class="container">
+    <h2>READY FOR THE EXPERIENCE?</h2>
+    <p>Be part of Alleppey Motor Show 2027. Stay connected for updates and announcements.</p>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <small>WE WOULD LOVE TO HEAR FROM YOU</small>
+      <h2>CONTACT & INFORMATION</h2>
+      <p>For registration, participation and event enquiries, contact the organisers.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>EVENT ORGANISERS</h3>
+        <p>Mechanical Engineering Association<br>CAPE College of Engineering, Alappuzha</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>LOCATION</h3>
+        <p>Alappuzha, Kerala<br>Final venue details to be announced.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
-<p>Organised by Mechanical Engineering Association</p>
-<p>CAPE College of Engineering, Alappuzha</p>
-<p>© 2026–2027 Alleppey Motor Show</p>
+  <div class="container">
+    <h2>ALLEPPEY MOTOR SHOW 2027</h2>
+    <p>13 & 14 MARCH 2027 · ALAPPUZHA, KERALA</p>
+    <p>Organised by Mechanical Engineering Association</p>
+    <p>CAPE College of Engineering, Alappuzha</p>
+    <p class="copyright">© 2027 Alleppey Motor Show. All rights reserved.</p>
+  </div>
 </footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('active');
+}
+
+// Drawing competition countdown
+const drawingDate = new Date('2026-12-30T09:00:00+05:30').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = drawingDate - now;
+
+  if (difference <= 0) {
+    document.getElementById('drawingCountdown').innerHTML =
+      '<h3 style="color:#e7b547">THE COMPETITION DAY IS HERE!</h3>';
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+  document.getElementById('seconds').textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 
 </body>
 </html>
