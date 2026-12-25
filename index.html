@@ -364,7 +364,7 @@ header>div>div:last-child{gap:6px}
             >
               <div class="w-full aspect-[3/4] flex items-center justify-center p-2 bg-obsidian">
                 <img decoding="async" loading="lazy"
-                  src="Painting_competition_poster_1.webp"
+                  src="drawing-competition-poster.webp"
                   alt="Official AMS Drawing & Painting Competition 2026-27 (7th Edition) Poster"
                   class="w-full h-full brand-logo-verbatim"
                 />
@@ -427,7 +427,19 @@ header>div>div:last-child{gap:6px}
 
             
             <div>
-              <h4 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-luxGold mb-3">
+              
+            <div class="rounded-2xl border border-mechOrange/40 bg-obsidian/80 p-5 sm:p-6 mb-6">
+              <div class="font-sub text-xs uppercase tracking-[0.22em] text-mechOrange font-bold">Drawing &amp; Painting Competition begins in</div>
+              <div id="drawing-countdown" class="grid grid-cols-4 gap-2 sm:gap-3 mt-4" aria-live="polite">
+                <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="days" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Days</div></div>
+                <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="hours" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Hours</div></div>
+                <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="minutes" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Minutes</div></div>
+                <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="seconds" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Seconds</div></div>
+              </div>
+              <p id="drawing-countdown-status" class="font-sub text-xs sm:text-sm text-slate-300 mt-3">30 December 2026 · 10:00 AM</p>
+            </div>
+            
+            <h4 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-luxGold mb-3">
                 Competition Groups &amp; Categories
               </h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -493,7 +505,7 @@ header>div>div:last-child{gap:6px}
               class="h-44 rounded-2xl bg-obsidian/80 border border-white/10 p-2 flex items-center justify-center cursor-pointer overflow-hidden"
             >
               <img decoding="async" loading="lazy"
-                src="Painting_competition_poster_1.webp"
+                src="drawing-competition-poster.webp"
                 alt="AMS Drawing & Painting Competition Poster"
                 class="h-full w-auto brand-logo-verbatim"
               />
@@ -664,7 +676,7 @@ header>div>div:last-child{gap:6px}
                 >
                   <div class="w-full aspect-[4/5] flex items-center justify-center p-2 bg-obsidian">
                     <img decoding="async" loading="lazy"
-                      src="Alleppey Motor Show 2027.png"
+                      src="motor-show-poster.webp"
                       alt="Official Alleppey Motor Show 2027 Poster"
                       class="w-full h-full brand-logo-verbatim"
                     />
@@ -727,6 +739,18 @@ header>div>div:last-child{gap:6px}
                   </div>
                 </div>
 
+
+                <div class="rounded-2xl border border-luxGold/40 bg-obsidian/80 p-5 sm:p-6 mb-5">
+                  <div class="font-sub text-xs uppercase tracking-[0.22em] text-luxGold font-bold">Alleppey Motor Show 2027 starts in</div>
+                  <div id="motorshow-countdown" class="grid grid-cols-4 gap-2 sm:gap-3 mt-4" aria-live="polite">
+                    <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="days" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Days</div></div>
+                    <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="hours" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Hours</div></div>
+                    <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="minutes" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Minutes</div></div>
+                    <div class="rounded-xl bg-white/5 p-3 text-center"><div data-unit="seconds" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">--</div><div class="font-sub text-[10px] uppercase tracking-widest text-slate-400">Seconds</div></div>
+                  </div>
+                  <p id="motorshow-countdown-status" class="font-sub text-xs sm:text-sm text-slate-300 mt-3">13 March 2027 · Recreation (Police Parade) Ground</p>
+                </div>
+                
                 <p class="font-sub font-semibold text-sm uppercase tracking-[0.22em] text-slate-300">
                   You&rsquo;re Invited &mdash; See You at the Beach Ground
                 </p>
@@ -1015,4 +1039,52 @@ function current() {
 }
 window.addEventListener('hashchange',current);
 current();
+
+// Live countdowns use the visitor's local browser time.
+function startEventCountdown(containerId, statusId, startTime, endTime, finishedMessage, liveMessage) {
+  const container = document.getElementById(containerId);
+  const status = document.getElementById(statusId);
+  if (!container || !status) return;
+  const units = Object.fromEntries(['days','hours','minutes','seconds'].map(unit =>
+    [unit, container.querySelector(`[data-unit="${unit}"]`)]
+  ));
+  function update() {
+    const now = new Date();
+    const start = new Date(startTime);
+    const end = new Date(endTime);
+    if (now >= end) {
+      container.innerHTML = '<div class="col-span-4 text-center font-display font-black text-xl sm:text-2xl text-white py-3">EVENT COMPLETED</div>';
+      status.textContent = finishedMessage;
+      return;
+    }
+    if (now >= start) {
+      container.innerHTML = '<div class="col-span-4 text-center font-display font-black text-xl sm:text-2xl text-luxGold py-3">🎉 EVENT IS LIVE!</div>';
+      status.textContent = liveMessage;
+      return;
+    }
+    let remaining = start.getTime() - now.getTime();
+    const values = {
+      days: Math.floor(remaining / 86400000)
+    };
+    remaining %= 86400000;
+    values.hours = Math.floor(remaining / 3600000);
+    remaining %= 3600000;
+    values.minutes = Math.floor(remaining / 60000);
+    values.seconds = Math.floor((remaining % 60000) / 1000);
+    Object.entries(values).forEach(([unit, value]) => {
+      if (units[unit]) units[unit].textContent = String(value).padStart(2, '0');
+    });
+  }
+  update();
+  window.setInterval(update, 1000);
+}
+startEventCountdown('drawing-countdown', 'drawing-countdown-status',
+  '2026-12-30T10:00:00', '2026-12-30T17:00:00',
+  'The 7th Edition Drawing & Painting Competition has concluded.',
+  'The Drawing & Painting Competition is happening now!');
+startEventCountdown('motorshow-countdown', 'motorshow-countdown-status',
+  '2027-03-13T00:00:00', '2027-03-15T00:00:00',
+  'Alleppey Motor Show 2027 has concluded. Thank you for joining us!',
+  'Alleppey Motor Show 2027 is happening now — see you at the ground!');
+
 </script></body></html>
